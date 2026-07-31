@@ -1,0 +1,5 @@
+model,accuracy,accuracy_95_ci,macro_f1,macro_f1_95_ci,ci_width
+TF-IDF + Logistic Regression,0.8753,"[0.8633, 0.8867]",0.853,"[0.8356, 0.8686]",0.033
+TF-IDF + Naive Bayes,0.7764,"[0.7624, 0.7914]",0.6555,"[0.6290, 0.6784]",0.0493
+Frozen Transformer + LR,0.6441,"[0.6267, 0.6604]",0.5974,"[0.5756, 0.6171]",0.0414
+Fine-tuned DistilBERT,0.9375,"[0.9281, 0.9459]",0.9132,"[0.8995, 0.9260]",0.0265

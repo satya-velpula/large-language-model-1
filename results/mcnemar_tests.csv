@@ -1,0 +1,4 @@
+comparison,both_correct,transformer_only,baseline_only,both_incorrect,method,statistic,p_value,significant_at_0.05
+Fine-tuned vs TF-IDF + Logistic Regression,2548,257,71,116,chi-squared with continuity correction,104.3445,< 0.000001,yes
+Fine-tuned vs TF-IDF + Naive Bayes,2198,607,125,62,chi-squared with continuity correction,316.0669,< 0.000001,yes
+Fine-tuned vs Frozen Transformer + LR,1863,942,64,123,chi-squared with continuity correction,764.5417,< 0.000001,yes

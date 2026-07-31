@@ -1,0 +1,5 @@
+Model,Accuracy,Precision (macro),Recall (macro),F1 (macro),F1 (weighted),ROC AUC,Train time (s)
+Fine-tuned Transformer,0.9375,0.8915,0.9434,0.9132,0.9388,0.9971,214.7
+TF-IDF + Logistic Regression,0.8753,0.8398,0.87,0.853,0.8763,0.9825,10.3
+TF-IDF + Naive Bayes,0.7764,0.8464,0.6081,0.6555,0.7573,0.9553,1.2
+Frozen Transformer + LR,0.6441,0.5785,0.6482,0.5974,0.6552,0.9069,58.7

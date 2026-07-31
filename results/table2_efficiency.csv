@@ -1,0 +1,5 @@
+Model,Macro F1,Training time (s),Inference time (s),Documents per second
+Fine-tuned Transformer,0.9132,214.7,4.62,647.6
+TF-IDF + Logistic Regression,0.853,10.3,0.084,35478.3
+TF-IDF + Naive Bayes,0.6555,1.2,0.08,37177.2
+Frozen Transformer + LR,0.5974,58.7,4.707,635.7

@@ -1,0 +1,8 @@
+metric,mean,std,min,max
+accuracy,0.9393,0.0016,0.9375,0.9405
+precision_macro,0.8942,0.0024,0.8915,0.8959
+recall_macro,0.9405,0.0025,0.9391,0.9434
+f1_macro,0.9139,0.0007,0.9132,0.9144
+precision_weighted,0.9446,0.0014,0.9433,0.946
+recall_weighted,0.9393,0.0016,0.9375,0.9405
+f1_weighted,0.9405,0.0015,0.9388,0.9417

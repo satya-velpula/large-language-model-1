@@ -1,0 +1,184 @@
+{
+  "configuration": {
+    "SEED": 42,
+    "MULTI_SEEDS": [
+      42,
+      1337,
+      2024
+    ],
+    "MODEL_NAME": "distilbert-base-uncased",
+    "MAX_LENGTH": 64,
+    "MAX_LENGTH_PERCENTILE": 95,
+    "MAX_LENGTH_CAP": 256,
+    "LEARNING_RATE": 5e-05,
+    "BATCH_SIZE": 32,
+    "EVAL_BATCH_SIZE": 64,
+    "EPOCHS": 3,
+    "WEIGHT_DECAY": 0.01,
+    "WARMUP_RATIO": 0.1,
+    "MAX_GRAD_NORM": 1.0,
+    "EARLY_STOPPING_PATIENCE": 2,
+    "TEST_SIZE": 0.15,
+    "VAL_SIZE": 0.15,
+    "MAX_SAMPLES": 20000,
+    "MIN_TEXT_LENGTH": 10,
+    "SEARCH_LEARNING_RATES": [
+      2e-05,
+      3e-05,
+      5e-05
+    ],
+    "SEARCH_BATCH_SIZES": [
+      16,
+      32
+    ],
+    "SEARCH_EPOCHS": 2,
+    "ABLATION_MAX_LENGTHS": [
+      16,
+      32,
+      64
+    ],
+    "ABLATION_DATA_FRACTIONS": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "ABLATION_MODELS": [
+      "distilbert-base-uncased",
+      "bert-base-uncased",
+      "roberta-base"
+    ],
+    "N_BOOTSTRAP": 1000,
+    "CONFIDENCE_LEVEL": 0.95,
+    "RUN_HYPERPARAMETER_SEARCH": true,
+    "RUN_ABLATION_FREEZE": true,
+    "RUN_ABLATION_LENGTH": true,
+    "RUN_ABLATION_DATA_SIZE": true,
+    "RUN_ABLATION_ARCHITECTURE": true,
+    "RUN_MULTI_SEED": true,
+    "OUTPUT_DIR": "outputs",
+    "FIGURE_DIR": "outputs/figures",
+    "MODEL_DIR": "outputs/models"
+  },
+  "data_provenance": {
+    "source_method": "huggingface",
+    "hf_dataset": "dair-ai/emotion",
+    "original_text_column": "text",
+    "original_label_column": "label",
+    "raw_record_count": 20000,
+    "class_count": 6,
+    "class_names": [
+      "sadness",
+      "joy",
+      "love",
+      "anger",
+      "fear",
+      "surprise"
+    ]
+  },
+  "dataset": {
+    "total_records": 19944,
+    "train_records": 13960,
+    "validation_records": 2992,
+    "test_records": 2992,
+    "class_count": 6,
+    "class_names": [
+      "sadness",
+      "joy",
+      "love",
+      "anger",
+      "fear",
+      "surprise"
+    ],
+    "class_weighting_applied": true
+  },
+  "results": {
+    "TF-IDF + Logistic Regression": {
+      "test_metrics": {
+        "accuracy": 0.8753342245989305,
+        "precision_macro": 0.8397689440240081,
+        "recall_macro": 0.8700039957109027,
+        "f1_macro": 0.8529755859211586,
+        "precision_weighted": 0.8787345461017678,
+        "recall_weighted": 0.8753342245989305,
+        "f1_weighted": 0.8762547784454423,
+        "roc_auc": 0.9825187980528631
+      },
+      "training_seconds": 10.273548603057861
+    },
+    "TF-IDF + Naive Bayes": {
+      "test_metrics": {
+        "accuracy": 0.776403743315508,
+        "precision_macro": 0.8463941184900462,
+        "recall_macro": 0.6080633683795977,
+        "f1_macro": 0.6555086144168124,
+        "precision_weighted": 0.7994171331264344,
+        "recall_weighted": 0.776403743315508,
+        "f1_weighted": 0.7572520675541464,
+        "roc_auc": 0.9552759616685327
+      },
+      "training_seconds": 1.2016680240631104
+    },
+    "Frozen Transformer + LR": {
+      "test_metrics": {
+        "accuracy": 0.6440508021390374,
+        "precision_macro": 0.5785054751553821,
+        "recall_macro": 0.6481773485608037,
+        "f1_macro": 0.5973977758229312,
+        "precision_weighted": 0.6885290491740912,
+        "recall_weighted": 0.6440508021390374,
+        "f1_weighted": 0.6551704056569363,
+        "roc_auc": 0.9068838673485057
+      },
+      "training_seconds": 58.677876472473145
+    },
+    "Fine-tuned Transformer": {
+      "test_metrics": {
+        "accuracy": 0.9375,
+        "precision_macro": 0.8914681088670752,
+        "recall_macro": 0.943381430765264,
+        "f1_macro": 0.913166415964108,
+        "precision_weighted": 0.9433222503344453,
+        "recall_weighted": 0.9375,
+        "f1_weighted": 0.9387996042012783,
+        "roc_auc": 0.9971281724408527
+      },
+      "training_seconds": 214.66007542610168
+    }
+  },
+  "multi_seed": {
+    "seeds": [
+      42,
+      1337,
+      2024
+    ],
+    "f1_macro_mean": 0.9139308693505778,
+    "f1_macro_std": 0.0006637530244989734
+  },
+  "statistical_tests": [
+    {
+      "Comparison": "Transformer vs TF-IDF + Logistic Regression",
+      "Transformer only correct": 257,
+      "Baseline only correct": 71,
+      "Statistic": 104.3445,
+      "p-value": 1.700260657260939e-24,
+      "Significant (p < 0.05)": "yes"
+    },
+    {
+      "Comparison": "Transformer vs TF-IDF + Naive Bayes",
+      "Transformer only correct": 607,
+      "Baseline only correct": 125,
+      "Statistic": 316.0669,
+      "p-value": 1.0414135314179505e-70,
+      "Significant (p < 0.05)": "yes"
+    },
+    {
+      "Comparison": "Transformer vs Frozen Transformer + LR",
+      "Transformer only correct": 942,
+      "Baseline only correct": 64,
+      "Statistic": 764.5417,
+      "p-value": 2.764023694525326e-168,
+      "Significant (p < 0.05)": "yes"
+    }
+  ]
+}

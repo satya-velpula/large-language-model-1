@@ -1,0 +1,8 @@
+true_class,predicted_class,count,share_of_errors_pct
+joy,love,56,29.9
+fear,surprise,30,16.0
+sadness,anger,22,11.8
+sadness,fear,16,8.6
+love,joy,12,6.4
+anger,fear,9,4.8
+fear,anger,9,4.8

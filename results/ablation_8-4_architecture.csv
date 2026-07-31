@@ -1,0 +1,4 @@
+checkpoint,parameters_millions,val_accuracy,val_f1_macro,training_seconds,f1_per_million_params
+distilbert-base-uncased,67.0,0.9308,0.9026,143.6,0.0135
+bert-base-uncased,109.5,0.9332,0.9051,285.9,0.0083
+roberta-base,124.7,0.9305,0.9038,288.4,0.0072
